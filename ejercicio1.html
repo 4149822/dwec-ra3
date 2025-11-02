@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+</head>
+
+<body>
+    <button id="openWindow">Abrir ventana</button>
+
+    <script>
+        const button = document.getElementById("openWindow");
+
+        button.addEventListener('click', () => {
+            const dateWindow = window.open("", "Ejercicio 1", "width=600,height=400");
+            const now = new Date();
+
+            const diffTime = new Date(now.getFullYear(), 11, 31) - now;
+            const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            dateWindow.document.write(`Hoy es ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()} y faltan ${daysLeft} días para fin de año.`);
+        });
+    </script>
+</body>
+
+</html>

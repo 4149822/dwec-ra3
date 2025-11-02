@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3</title>
+</head>
+
+<body>
+    <p id="counter"></p>
+    <button id="addOne">+1</button>
+    
+    <script>
+        const counter = document.getElementById("counter");
+
+        let count = Number(localStorage.getItem("count")) || 0;
+
+        function update() { counter.textContent = count }
+        update();
+
+        document.getElementById("addOne").addEventListener("click", () => {
+            if (count >= Number.MAX_SAFE_INTEGER) {
+                alert("Ya no se pueden realizar más clicks.");
+                return;
+            }
+            count++;
+            localStorage.setItem("count", count);
+            update();
+        });
+    </script>
+</body>
+
+</html>

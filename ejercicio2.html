@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+</head>
+
+<body>
+    <input type="text" id="inputText">
+    <button id="compress">Comprimir</button>
+    <button id="decompress">Descomprimir</button>
+    <p id="result"></p>
+    
+    <script>
+        function compress(text) {
+            if (!text.match(/^[a-zA-Z ]+$/)) {
+                return "Error: Solo se permiten cadenas de caracteres del alfabeto y espacios.";
+            }
+
+            // Cambiamos espacios por '?', la cosa es que en el enunciado en una de las cadenas de entrada
+            // de ejemplo reemplaza el espacio por '?' pero sigue manteniendo el espacio por lo que no se
+            // si debo seguir lo que dice textualmente el enunciado o replicar el funcionamiento de esa
+            // salida de ejemplo, en mi caso lo hago como dice el enunciado.
+            text = text.replace(/ /g, "?");
+
+            let compressed = "";
+            let count = 1;
+            for (let i = 0; i < text.length; i++) {
+                if (text[i] === text[i + 1]) {
+                    count++;
+                } else {
+                    if (count > 1) {
+                        compressed += count + text[i];
+                    } else {
+                        compressed += text[i];
+                    }
+                    count = 1;
+                }
+            }
+            return compressed;
+        }
+
+        function decompress(text) {
+            let decompressed = "";
+
+            for (let i = 0; i < text.length; i++) {
+                if (text[i].match(/\d/)) {
+                    const num = parseInt(text[i]);
+                    decompressed += text[i + 1].repeat(num);
+                    i++;
+                } else {
+                    decompressed += text[i];
+                }
+            }
+
+            return decompressed.replace(/\?/g, " ");
+        }
+
+        const input = document.getElementById("inputText");
+        const result = document.getElementById("result");
+        document.getElementById("compress").addEventListener("click", () => result.textContent = compress(input.value));
+        document.getElementById("decompress").addEventListener("click", () => result.textContent = decompress(input.value));
+    </script>
+</body>
+
+</html>
